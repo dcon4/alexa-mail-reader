@@ -271,6 +271,52 @@ must stay green and must keep `if-no-files-found: error`.
       - `src/store.js` position file on Lambda lives at /tmp —
         survives warm invocations, resets on cold start (durable
         store = DynamoDB, future)
+      - HARDENING DONE (2026-12-01, "finish hardening"): plan
+        section 10/11 compliance — ONE log line per request
+        (`[req] id= intent= dialog= msgs= draft=mode/len Nms
+        outcome= end= dirs= speechLen=`) with NO subjects, bodies,
+        slot values, or speech text (pre-hardening logs HAD speech
+        snippets + dictated slots — redacted; a test asserts the
+        redaction); verbose toggle = per-user `settings.json`
+        (default ON, voice intents VerboseOnIntent/VerboseOffIntent,
+        samples include "verbose on/off"); `[verbose]` adds Gmail
+        status+latency lines (`src/gmail.js` via `src/log.js` flag)
+        and chunk/list boundaries; log-share endpoint
+        `GET /logs/<token>` (64-hex token: env `LOG_SHARE_TOKEN`,
+        file `~/.config/alexa-mail-reader/log-share` mode 600, NEVER
+        in chat — shell reads it into a variable for curl) returns
+        24h/300 CloudWatch lines as plain text (IAM inline policy
+        `cloudwatch-log-read` on `email-reader-lambda-role`;
+        Function URL accepts HTTP-style {statusCode,headers,body}
+        responses alongside plain skill responses — AWS docs
+        confirmed); ShareLogsIntent emails the link to the user's
+        own address (gmail.getProfile + sendMessage); 113 tests;
+        ACCEPTANCE: public fetch returned 200 + 20 lines (first
+        attempt raced the IAM attach and showed 0 lines — re-fetch
+        OK); model with 3 new intents pushed to development
+      - CERT RE-SUBMITTED 2026-12-01 21:28 UTC: id `GK2qUQtR`,
+        IN_PROGRESS, est. 2026-12-04 (last time finished 2 days
+        early); ships the new phrases AND copies the freshly-saved
+        dev linking config to live — publish is MANUAL after
+      - LINKING INCIDENT (2026-11-30/12-01): skill receives
+        requests WITHOUT accessToken (link-prompt speech, logged);
+        Alexa-app re-link fails ("cannot link the skill to Gmail at
+        this time" / "Unable to link the skill at this time").
+        Probes: Google token endpoint with local secret returns
+        invalid_grant (client id+secret VALID); Google auth URL
+        with all 3 scopes -> normal sign-in page (scopes valid);
+        USER browser test = sign-in + consent ALLOWED -> Google
+        fully healthy; the final pitangui error on that test is
+        EXPECTED (hand-built URL has no Amazon state token).
+        Fix attempt: dev accountLinkingClient re-PUT 204 with
+        clientSecret NESTED INSIDE accountLinkingRequest (top-level
+        secret = MISSING_REQUIRED_PROPERTY 400; live-stage PUT =
+        403, live is only writable via publish). Working
+        hypothesis: live-stage secret stale -> post-publish retry.
+        If app link STILL fails after publish: walk the Alexa-app
+        flow step by step (does any Google page appear?) and
+        consider Amazon-webview/Google interplay. Diagnostic page
+        left at `~/Desktop/gmail-link-test.html`.
 - [ ] Phase 7 — optional extras (mark as read, contacts by name,
       cross-session drafts, APL)
 - [x] Phase 8 — publishing (2026-11-14, user said "prepare to
