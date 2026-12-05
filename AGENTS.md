@@ -339,7 +339,13 @@ must stay green and must keep `if-no-files-found: error`.
         [verbose] gmail status lines + [list]/[chunk] boundaries in
         CloudWatch; the [req] line is content-free (plan 10/11
         compliant). New phrases LIVE in store model: VerboseOn/
-        VerboseOff/ShareLogs — user phrase test pending
+        VerboseOff/ShareLogs — ShareLogsIntent VERIFIED LIVE
+        2026-12-05 (user spoke it, received the link email;
+        token ROTATED afterward because the URL passed through
+        chat — refresh means the emailed link from that test is
+        dead; a fresh "share logs" issues the current key).
+        Verbose voice flip (on/off) remains untested by user;
+        default-on already proven from live CloudWatch lines
 - [ ] Phase 7 — optional extras (mark as read, contacts by name,
       cross-session drafts, APL)
 - [x] Phase 8 — publishing (2026-11-14, user said "prepare to
