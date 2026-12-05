@@ -295,9 +295,14 @@ must stay green and must keep `if-no-files-found: error`.
         attempt raced the IAM attach and showed 0 lines — re-fetch
         OK); model with 3 new intents pushed to development
       - CERT RE-SUBMITTED 2026-12-01 21:28 UTC: id `GK2qUQtR`,
-        IN_PROGRESS, est. 2026-12-04 (last time finished 2 days
-        early); ships the new phrases AND copies the freshly-saved
-        dev linking config to live — publish is MANUAL after
+        SUCCEEDED 2026-12-02 09:08 UTC (est. Dec 4 — ~1.5 days
+        early); **PUBLISHED 2026-12-05 19:45 UTC** (`publish-skill`
+        MANUAL, list-skills live lastUpdated 2026-12-05T19:45:34Z
+        = authoritative fresh-version signal; publications API
+        lagged at IN_PROGRESS) — ships the 3 new voice phrases AND
+        copies the freshly-saved dev linking config (nested secret)
+        to live; user link retry after this publish is the test of
+        the linking hypothesis
       - LINKING INCIDENT (2026-11-30/12-01): skill receives
         requests WITHOUT accessToken (link-prompt speech, logged);
         Alexa-app re-link fails ("cannot link the skill to Gmail at
