@@ -322,6 +322,24 @@ must stay green and must keep `if-no-files-found: error`.
         flow step by step (does any Google page appear?) and
         consider Amazon-webview/Google interplay. Diagnostic page
         left at `~/Desktop/gmail-link-test.html`.
+      - LINKING RESOLVED (2026-12-05 20:34 UTC): **linking via the
+        DEV TAB works and fixes everything** (Alexa app: More ->
+        Skills & Games -> Your Skills -> Dev -> Email Reader ->
+        Enable/Link; Google consent completes; tokens are
+        ACCOUNT-level so live voice inherits the link — verified:
+        CountIntent served 25 real messages, all Gmail calls 200,
+        outcome=ok). KNOWN ISSUE: full link flows through the STORE
+        entry (app or alexa.amazon.com) fail at Amazon's code
+        exchange even though Google is healthy and dev/live config
+        fields are identical (secret is write-only/unverifiable;
+        live PUT = 403; publish copy did not cure it). WORKAROUND
+        FOREVER: if the link ever drops again (Google revocation),
+        re-link via the Dev tab — do not waste attempts on the
+        store entry. Verbose logging confirmed LIVE (default on):
+        [verbose] gmail status lines + [list]/[chunk] boundaries in
+        CloudWatch; the [req] line is content-free (plan 10/11
+        compliant). New phrases LIVE in store model: VerboseOn/
+        VerboseOff/ShareLogs — user phrase test pending
 - [ ] Phase 7 — optional extras (mark as read, contacts by name,
       cross-session drafts, APL)
 - [x] Phase 8 — publishing (2026-11-14, user said "prepare to
