@@ -237,8 +237,11 @@ must stay green and must keep `if-no-files-found: error`.
         client secret from the local secret file (body nested under
         `accountLinkingRequest`, clientSecret required) — NEW SCOPE
         REQUIRES THE USER TO RE-LINK GOOGLE before contacts resolve
-- [ ] Phase 6 — hardening, log share endpoint, verbose toggle,
-      deploy workflow
+- [x] Phase 6 — hardening, log share endpoint, verbose toggle,
+      deploy workflow (CLOSED 2026-12-05: plan section 14 acceptance
+      met — deploy workflow verified repeatedly, log excerpt
+      retrieved by the USER through the share endpoint, verbose
+      default-on proven live; full block below)
       - DEPLOY WORKFLOW DONE (2026-11-14): skill now runs on **AWS
         Lambda** in account 160480076931 (new-style AWS signup,
         us-east-1); function `email-reader-skill` (nodejs22.x,
@@ -345,7 +348,10 @@ must stay green and must keep `if-no-files-found: error`.
         chat — refresh means the emailed link from that test is
         dead; a fresh "share logs" issues the current key).
         Verbose voice flip (on/off) remains untested by user;
-        default-on already proven from live CloudWatch lines
+        default-on already proven from live CloudWatch lines.
+        USER ACCEPTED 2026-12-05: opened the rotated log link from
+        the second share-logs email and read the logs — Phase 6
+        acceptance complete
 - [ ] Phase 7 — optional extras (mark as read, contacts by name,
       cross-session drafts, APL)
 - [x] Phase 8 — publishing (2026-11-14, user said "prepare to
